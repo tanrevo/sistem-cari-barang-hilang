@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lapor Barang — Sistem Cari Barang Hilang</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon" aria-hidden="true">&#128269;</span>
+                <span>TemuBarang</span>
+            </a>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="caribarang.html">Cari Barang</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="laporbarang.html" class="nav-cta active">+ Lapor Barang</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Form Laporan Barang</h1>
+                    <p>Pilih jenis laporan untuk mengajukan kehilangan barang atau menambahkan barang yang kamu temukan.</p>
+                </div>
+                <a href="caribarang.html" class="btn btn-outline">Lihat Daftar Barang</a>
+            </div>
+
+            <div class="form-layout">
+                <section class="card">
+                    <div id="form-alert" class="alert" role="alert"></div>
+
+                    <form id="form-lapor-barang" novalidate>
+                        <div class="form-group">
+                            <label>Jenis Laporan <span class="required">*</span></label>
+                            <div class="report-type-switch">
+                                <div class="type-option type-hilang">
+                                    <input type="radio" id="jenis-hilang" name="status" value="Hilang" checked>
+                                    <label for="jenis-hilang">
+                                        <strong>Kehilangan Barang</strong>
+                                        <span>Saya kehilangan barang dan ingin mencarinya</span>
+                                    </label>
+                                </div>
+                                <div class="type-option type-ditemukan">
+                                    <input type="radio" id="jenis-ditemukan" name="status" value="Ditemukan">
+                                    <label for="jenis-ditemukan">
+                                        <strong>Menemukan Barang</strong>
+                                        <span>Saya menemukan barang milik orang lain</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nama_barang">Nama Barang <span class="required">*</span></label>
+                                <input
+                                    type="text"
+                                    id="nama_barang"
+                                    name="nama_barang"
+                                    class="form-control"
+                                    placeholder="Contoh: Dompet Kulit Coklat"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kategori">Kategori <span class="required">*</span></label>
+                                <select id="kategori" name="kategori" class="form-control" required>
+                                    <option value="Elektronik">Elektronik</option>
+                                    <option value="Dompet & Kartu">Dompet &amp; Kartu</option>
+                                    <option value="Kunci">Kunci</option>
+                                    <option value="Botol Minum">Botol Minum</option>
+                                    <option value="Tas & Aksesoris">Tas &amp; Aksesoris</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label id="label-lokasi" for="lokasi">Lokasi Terakhir Terlihat <span class="required">*</span></label>
+                                <input
+                                    type="text"
+                                    id="lokasi"
+                                    name="lokasi"
+                                    class="form-control"
+                                    placeholder="Contoh: Kantin Utama / Parkiran Gedung B"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nama_pelapor">Nama Pelapor / Penemu</label>
+                                <input
+                                    type="text"
+                                    id="nama_pelapor"
+                                    name="nama_pelapor"
+                                    class="form-control"
+                                    placeholder="Contoh: Budi (opsional)"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kontak_pelapor">Kontak yang Bisa Dihubungi <span class="required">*</span></label>
+                                <input
+                                    type="text"
+                                    id="kontak_pelapor"
+                                    name="kontak_pelapor"
+                                    class="form-control"
+                                    placeholder="Contoh: WA 08123456789 / IG @username"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="keterangan">Keterangan / Ciri-ciri Khusus</label>
+                                <textarea
+                                    id="keterangan"
+                                    name="keterangan"
+                                    class="form-control"
+                                    placeholder="Jelaskan warna, merek, stiker, atau ciri khas barang agar mudah dikenali..."
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="foto">Foto Barang (Opsional)</label>
+                                <input
+                                    type="file"
+                                    id="foto"
+                                    name="foto"
+                                    class="form-control"
+                                    accept=".jpg,.jpeg,.png"
+                                >
+                                <span class="form-hint">Format JPG atau PNG.</span>
+                                <div id="photo-preview" class="photo-preview">
+                                    <img id="photo-preview-img" src="" alt="Preview foto barang">
+                                    <span class="form-hint">Preview foto yang dipilih</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pin">PIN Keamanan (Opsional)</label>
+                                <input
+                                    type="password"
+                                    id="pin"
+                                    name="pin"
+                                    class="form-control"
+                                    placeholder="Minimal 4 karakter"
+                                    minlength="4"
+                                >
+                                <span class="form-hint">Dipakai untuk verifikasi saat mengubah atau menghapus laporan.</span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                            <button type="submit" id="btn-submit-laporan" class="btn btn-primary">
+                                Ajukan Laporan Kehilangan
+                            </button>
+                            <button type="reset" class="btn btn-outline">Bersihkan Form</button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="card">
+                    <h3>Tips Membuat Laporan</h3>
+                    <ul class="tips-list">
+                        <li>
+                            <span>&#9989;</span>
+                            <span>Tuliskan nama barang sejelas mungkin beserta merek atau warnanya.</span>
+                        </li>
+                        <li>
+                            <span>&#128205;</span>
+                            <span>Sebutkan lokasi spesifik (misal lantai, ruang kelas, atau area parkir).</span>
+                        </li>
+                        <li>
+                            <span>&#128247;</span>
+                            <span>Jika menemukan barang, unggah foto atau sebutkan ciri umum tanpa membocorkan detail rahasia isi barang untuk verifikasi pemilik.</span>
+                        </li>
+                        <li>
+                            <span>&#128222;</span>
+                            <span>Pastikan kontak WA, IG, atau ID Line aktif agar mudah dihubungi.</span>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Sistem Cari Barang Hilang &mdash; Tugas Akhir DDP 1</span>
+            <span>Bantu sesama menemukan kembali barang berharganya.</span>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
