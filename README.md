@@ -24,10 +24,6 @@ Melalui website ini, pengguna dapat mencari informasi barang hilang, melaporkan 
 | Found Item | Melihat daftar barang yang ditemukan oleh pengguna lain. |
 | Report Item | Melaporkan barang hilang atau barang temuan melalui website. |
 
-## Teknologi
-
-- **Frontend:** HTML, CSS, JavaScript
-- **Version Control:** Git & GitHub
 
 ## Tujuan Proyek
 
