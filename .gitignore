@@ -221,9 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data_barang.json
+uploads/
 
 # Data lokal project
 data_barang.json
 uploads/barang/
-
-

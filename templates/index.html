@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda — Sistem Cari Barang Hilang</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon" aria-hidden="true">&#128269;</span>
+                <span>TemuBarang</span>
+            </a>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="caribarang.html">Cari Barang</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="laporbarang.html" class="nav-cta">+ Lapor Barang</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div>
+                    <span class="hero-tag">Portal Lost &amp; Found Kampus</span>
+                    <h1>Cari Barang Hilang atau Laporkan Barang Temuan dengan Mudah</h1>
+                    <p>
+                        Kehilangan barang di sekitar area kampus, atau menemukan barang milik orang lain?
+                        Laporkan di sini agar pemilik dan penemu bisa saling terhubung lebih cepat.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="caribarang.html" class="btn btn-white">Cari Barang Sekarang</a>
+                        <a href="laporbarang.html?jenis=Hilang" class="btn btn-glass">Ajukan Kehilangan</a>
+                        <a href="laporbarang.html?jenis=Ditemukan" class="btn btn-glass">Tambah Barang Temuan</a>
+                    </div>
+                </div>
+
+                <div class="hero-summary">
+                    <h3>Ringkasan Laporan Saat Ini</h3>
+                    <div class="hero-mini-stats">
+                        <div class="hero-mini-box">
+                            <strong id="stat-total">0</strong>
+                            <span>Total Laporan</span>
+                        </div>
+                        <div class="hero-mini-box">
+                            <strong id="stat-hilang">0</strong>
+                            <span>Sedang Dicari</span>
+                        </div>
+                        <div class="hero-mini-box">
+                            <strong id="stat-ditemukan">0</strong>
+                            <span>Barang Ditemukan</span>
+                        </div>
+                        <div class="hero-mini-box">
+                            <strong id="stat-kembali">0</strong>
+                            <span>Sudah Dikembalikan</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <h2 class="section-title">Apa yang Bisa Kamu Lakukan?</h2>
+            <section class="features-grid">
+                <article class="card feature-card">
+                    <div class="feature-icon" aria-hidden="true">&#128270;</div>
+                    <h3>Cari Barang Hilang</h3>
+                    <p>
+                        Telusuri daftar barang hilang maupun temuan berdasarkan nama barang, lokasi,
+                        kategori, atau ciri-ciri khususnya.
+                    </p>
+                    <a href="caribarang.html" class="feature-link">Buka Pencarian &rarr;</a>
+                </article>
+
+                <article class="card feature-card">
+                    <div class="feature-icon" aria-hidden="true">&#128226;</div>
+                    <h3>Ajukan Kehilangan Barang</h3>
+                    <p>
+                        Umumkan barangmu yang hilang lengkap dengan lokasi terakhir dan kontak agar orang
+                        yang menemukannya bisa menghubungimu.
+                    </p>
+                    <a href="laporbarang.html?jenis=Hilang" class="feature-link">Buat Laporan Hilang &rarr;</a>
+                </article>
+
+                <article class="card feature-card">
+                    <div class="feature-icon" aria-hidden="true">&#129309;</div>
+                    <h3>Tambahkan Barang Ditemukan</h3>
+                    <p>
+                        Menemukan dompet, kunci, tumbler, atau barang lain? Catat informasi penemuan
+                        supaya pemiliknya bisa segera mengklaim.
+                    </p>
+                    <a href="laporbarang.html?jenis=Ditemukan" class="feature-link">Laporkan Penemuan &rarr;</a>
+                </article>
+            </section>
+
+            <div class="section-title">
+                <h2>Laporan Terbaru</h2>
+                <a href="caribarang.html" class="btn btn-outline btn-sm">Lihat Semua</a>
+            </div>
+            <section id="recent-items-grid" class="items-grid"></section>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="detail-modal-title">Detail Barang</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+            </div>
+            <div id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Sistem Cari Barang Hilang &mdash; Tugas Akhir DDP 1</span>
+            <span>Bantu sesama menemukan kembali barang berharganya.</span>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Sistem Cari Barang Hilang</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon" aria-hidden="true">&#128269;</span>
+                <span>TemuBarang</span>
+            </a>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="caribarang.html">Cari Barang</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="laporbarang.html" class="nav-cta">+ Lapor Barang</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard Laporan</h1>
+                    <p>Pantau ringkasan statistik dan kelola status laporan barang hilang maupun temuan.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" id="reset-demo-btn" class="btn btn-outline btn-sm">Reset Data Contoh</button>
+                    <a href="laporbarang.html" class="btn btn-primary btn-sm">+ Tambah Laporan</a>
+                </div>
+            </div>
+
+            <section class="stats-grid">
+                <div class="card stat-card">
+                    <div>
+                        <div class="stat-label">Total Laporan</div>
+                        <div id="stat-total" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-icon" style="background: var(--primary-soft); color: var(--primary);" aria-hidden="true">&#128203;</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div>
+                        <div class="stat-label">Barang Hilang</div>
+                        <div id="stat-hilang" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-icon" style="background: var(--danger-soft); color: var(--danger-text);" aria-hidden="true">&#128269;</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div>
+                        <div class="stat-label">Barang Ditemukan</div>
+                        <div id="stat-ditemukan" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-icon" style="background: var(--success-soft); color: var(--success-text);" aria-hidden="true">&#128230;</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div>
+                        <div class="stat-label">Sudah Dikembalikan</div>
+                        <div id="stat-kembali" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-icon" style="background: var(--info-soft); color: var(--info-text);" aria-hidden="true">&#9989;</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-title" style="margin-bottom: 14px;">
+                    <h2>Daftar &amp; Kelola Laporan</h2>
+                    <select id="dashboard-filter-status" class="form-control" style="width:auto;" aria-label="Filter status di dashboard">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Hilang">Hilang</option>
+                        <option value="Ditemukan">Ditemukan</option>
+                        <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Barang</th>
+                                <th>Lokasi</th>
+                                <th>Status</th>
+                                <th>Kontak</th>
+                                <th>Tanggal Lapor</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Sistem Cari Barang Hilang &mdash; Tugas Akhir DDP 1</span>
+            <span>Bantu sesama menemukan kembali barang berharganya.</span>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>

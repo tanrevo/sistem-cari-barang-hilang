@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Barang — Sistem Cari Barang Hilang</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon" aria-hidden="true">&#128269;</span>
+                <span>TemuBarang</span>
+            </a>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="caribarang.html" class="active">Cari Barang</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="laporbarang.html" class="nav-cta">+ Lapor Barang</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Cari Barang Hilang &amp; Temuan</h1>
+                    <p>Gunakan kata kunci atau filter untuk menemukan barang yang kamu cari.</p>
+                </div>
+                <a href="laporbarang.html" class="btn btn-primary">+ Buat Laporan Baru</a>
+            </div>
+
+            <section class="card" style="margin-bottom: 20px;">
+                <div class="filter-bar" style="margin-bottom: 0;">
+                    <div>
+                        <label for="search-keyword" class="form-hint" style="display:block; margin-bottom:4px;">Kata Kunci</label>
+                        <input
+                            type="text"
+                            id="search-keyword"
+                            class="form-control"
+                            placeholder="Cari nama barang, lokasi, atau ciri-ciri..."
+                        >
+                    </div>
+
+                    <div>
+                        <label for="filter-status" class="form-hint" style="display:block; margin-bottom:4px;">Status Barang</label>
+                        <select id="filter-status" class="form-control">
+                            <option value="Semua">Semua Status</option>
+                            <option value="Hilang">Hilang</option>
+                            <option value="Ditemukan">Ditemukan</option>
+                            <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filter-kategori" class="form-hint" style="display:block; margin-bottom:4px;">Kategori</label>
+                        <select id="filter-kategori" class="form-control">
+                            <option value="Semua">Semua Kategori</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Dompet & Kartu">Dompet &amp; Kartu</option>
+                            <option value="Kunci">Kunci</option>
+                            <option value="Botol Minum">Botol Minum</option>
+                            <option value="Tas & Aksesoris">Tas &amp; Aksesoris</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="sort-order" class="form-hint" style="display:block; margin-bottom:4px;">Urutkan</label>
+                        <select id="sort-order" class="form-control">
+                            <option value="terbaru">Terbaru</option>
+                            <option value="terlama">Terlama</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <div class="result-meta">
+                <span id="result-count">Memuat data...</span>
+                <button type="button" id="reset-filter-btn" class="btn btn-outline btn-sm">Reset Filter</button>
+            </div>
+
+            <section id="items-grid" class="items-grid"></section>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="detail-modal-title">Detail Barang</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+            </div>
+            <div id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Sistem Cari Barang Hilang &mdash; Tugas Akhir DDP 1</span>
+            <span>Bantu sesama menemukan kembali barang berharganya.</span>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
