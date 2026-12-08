@@ -118,3 +118,74 @@ def test_hapus_barang_berhasil_dan_gagal():
     # Hapus ID yang tidak ada
     gagal = db.hapus_barang(999)
     assert gagal is False
+
+# ---------------------------------------------------------------
+# Test fitur CRUD: PIN, ambil_barang, validasi input, hapus foto
+# ---------------------------------------------------------------
+def _tambah_dengan_pin(pin="1234", path_foto=None):
+    return db.tambah_barang(
+        nama_barang="Tumbler",
+        jenis_laporan="Kehilangan Barang",
+        status="Belum Ditemukan",
+        detail_lokasi="Kantin",
+        detail_barang="Stiker kucing",
+        kontak="08111",
+        path_foto=path_foto,
+        pin=pin,
+    )
+
+
+def test_pin_tidak_disimpan_dalam_bentuk_asli():
+    item = _tambah_dengan_pin("1234")
+    assert item["pin"] is not None
+    assert item["pin"] != "1234"
+
+
+def test_ubah_status_dengan_pin():
+    item = _tambah_dengan_pin("1234")
+    assert db.ubah_status(item["id"], "Sudah Ditemukan", "0000") is False
+    assert db.ubah_status(item["id"], "Sudah Ditemukan") is False
+    assert db.muat_data()[0]["status"] == "Belum Ditemukan"
+
+    assert db.ubah_status(item["id"], "Sudah Ditemukan", "1234") is True
+    assert db.muat_data()[0]["status"] == "Sudah Ditemukan"
+
+
+def test_ubah_status_tidak_valid():
+    item = _tambah_dengan_pin("1234")
+    with pytest.raises(ValueError):
+        db.ubah_status(item["id"], "Hilang Total", "1234")
+
+
+def test_hapus_barang_dengan_pin_dan_foto(setup_temp_db):
+    fake_file = BytesIO(b"foto dummy")
+    fake_file.name = "dompet.png"
+    path_foto = db.simpan_foto(fake_file)
+    item = _tambah_dengan_pin("5678", path_foto=path_foto)
+
+    assert db.hapus_barang(item["id"], "0000") is False
+    assert os.path.exists(path_foto)
+
+    assert db.hapus_barang(item["id"], "5678") is True
+    assert db.muat_data() == []
+    assert not os.path.exists(path_foto)
+
+
+def test_ambil_barang():
+    item = _tambah_dengan_pin("1234")
+    assert db.ambil_barang(item["id"])["nama_barang"] == "Tumbler"
+    assert db.ambil_barang(999) is None
+
+
+def test_validasi_input_tambah_barang():
+    with pytest.raises(ValueError):
+        db.tambah_barang("", "Kehilangan Barang", "Belum Ditemukan", "Kantin", "-", "081")
+    with pytest.raises(ValueError):
+        _tambah_dengan_pin("12")
+
+
+def test_simpan_foto_format_tidak_valid():
+    fake_file = BytesIO(b"bukan gambar")
+    fake_file.name = "tugas.pdf"
+    with pytest.raises(ValueError):
+        db.simpan_foto(fake_file)
