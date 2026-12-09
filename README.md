@@ -79,5 +79,5 @@ python -m streamlit run main.py
 
 ### 7. Buka Website
 
-Setelah aplikasi berhasil dijalankan, buka browser dan jalanan website
+Setelah aplikasi berhasil dijalankan, buka browser dan jalankan website
 
