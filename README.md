@@ -28,3 +28,56 @@ Melalui website ini, pengguna dapat mencari informasi barang hilang, melaporkan 
 ## Tujuan Proyek
 
 Mengembangkan platform digital yang mempermudah proses pencarian dan pelaporan barang hilang di lingkungan Universitas Indonesia, sekaligus menerapkan kemampuan pengembangan web, UI/UX Design, dan kolaborasi tim.
+
+## Cara Menjalankan Project
+
+### 1. Clone Repository
+
+Buka terminal dan jalankan perintah berikut:
+
+```bash
+git clone https://github.com/tanrevo/sistem-cari-barang-hilang.git
+```
+
+### 2. Masuk ke Folder Project
+
+```bash
+cd sistem-cari-barang-hilang
+```
+
+### 3. Buat Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Aktifkan Virtual Environment
+
+Untuk Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Untuk Git Bash:
+
+```bash
+source venv/Scripts/activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Jalankan Website
+
+```bash
+python -m streamlit run main.py
+```
+
+### 7. Buka Website
+
+Setelah aplikasi berhasil dijalankan, buka browser dan jalanan website
+
