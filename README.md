@@ -1,10 +1,12 @@
 ## TUGAS PROYEK DDP 1
 
-Kelompok 4 – DDP 1 E
-No.	Nama	NPM
-1	Tazkia Shabrina Kamaratih	2606806175
-2	Rakha Purwo Arkhananta	2606806856
-3	Revo Adri Wibawa	2606860082
+**Kelompok 4 – Tugas Proyek DDP 1 E**
+
+| No. | Nama                      | NPM        |
+| --- | ------------------------- | ---------- |
+| 1   | Tazkia Shabrina Kamaratih | 2606806175 |
+| 2   | Rakha Purwo Arkhananta    | 2606806856 |
+| 3   | Revo Adri Wibawa          | 2606860082 |
 
 # Lost and Found UI 🔍
 
