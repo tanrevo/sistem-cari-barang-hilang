@@ -1,6 +1,6 @@
 ## TUGAS PROYEK DDP 1
 
-**Kelompok 4 – Tugas Proyek DDP 1 E**
+**Kelompok 4 – DDP 1 E**
 
 | No. | Nama                      | NPM        |
 | --- | ------------------------- | ---------- |
